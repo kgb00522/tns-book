@@ -33,6 +33,7 @@ a{color:var(--acc)}
 #qtip{position:absolute;z-index:6;max-width:280px;background:#fffbeb;border:1px solid #eab308;border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none}
 .dim{color:var(--dim)}#pbar{position:absolute;width:2px;background:#d40000;pointer-events:none;display:none;z-index:3}
 #score .nh{opacity:0}#score g.beam.nhb>polygon,#score g.beam.nhb>path{opacity:0}#pd.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+/* 원래 악보(저자 12-05 23:08): 감춘 음표를 옅은 회색으로 비춰 새로 쓴 것과 견줌 */#score.ghost .nh,#score.ghost g.beam.nhb>polygon,#score.ghost g.beam.nhb>path{opacity:.38}#score.ghost .nh *,#score.ghost g.beam.nhb>polygon,#score.ghost g.beam.nhb>path{fill:#8a8f98!important;stroke:#8a8f98!important}#og.on{background:#64748b;color:#fff;border-color:#64748b}
 </style></head><body>
 <div id="list">
  <h1>저자 고침 노트</h1>
@@ -48,7 +49,7 @@ a{color:var(--acc)}
   <button id="rw" type="button">⟲ 5초</button>
   <button id="sp" type="button">빠르기 100%</button>
   <label><input type="checkbox" id="fol"> 따라가기</label><span class="sep"></span>
-  <button id="pr" class="red on" type="button">빨강</button><button id="pb" class="blue" type="button">파랑</button><button id="pe" type="button">지우개</button><button id="pd" type="button" title="펜으로 음표 · 쉼표를 누르거나 쓸면 감춤(오선은 그대로) · 다시 누르면 되살림">음표 지우기</button><button id="un" type="button">되돌리기</button><span class="sep"></span>
+  <button id="pr" class="red on" type="button">빨강</button><button id="pb" class="blue" type="button">파랑</button><button id="pe" type="button">지우개</button><button id="pd" type="button" title="펜으로 음표 · 쉼표를 누르거나 쓸면 감춤(오선은 그대로) · 다시 누르면 되살림">음표 지우기</button><button id="un" type="button">되돌리기</button><button id="og" type="button" title="음표 지우기로 감춘 원래 음표를 옅은 회색으로 비춰 봄 — 새로 쓴 것과 견주기">원래 악보</button><span class="sep"></span>
   <button id="qb" class="on" type="button">의심 마디</button><label><input type="checkbox" id="qr"> 참고도 보기</label><span class="sep"></span>
   <button id="send" class="send" type="button">고침 보내기</button>
  </div>
@@ -122,6 +123,7 @@ function nhit(e){var g=nel(e);if(!g||!g.id)return;var h=g.classList.contains('nh
 function nbeam(){var sv=$('score').querySelector('svg');if(!sv)return;sv.querySelectorAll('g.beam').forEach(function(b){var n=b.querySelectorAll('g.note,g.rest');b.classList.toggle('nhb',n.length>0&&[].every.call(n,function(x){return x.classList.contains('nh')}))})}
 function hsave(){var sv=$('score').querySelector('svg');HID=sv?[].map.call(sv.querySelectorAll('.nh'),function(g){return g.id}):[];if(S)dput('tns-note','s',S.id+'#nh',HID)}
 function happly(v){HID=v||[];HID.forEach(function(id){var g=document.getElementById(id);if(g)g.classList.add('nh')});nbeam()}
+$('og').onclick=function(){var o=!$('og').classList.contains('on');$('og').classList.toggle('on',o);$('score').classList.toggle('ghost',o)};
 $('un').onclick=function(){var u=UNDO.pop();if(!u)return;if(u.t==='nh'){u.ids.forEach(function(id){var g=document.getElementById(id);if(g)g.classList.toggle('nh',!u.on)});nbeam();hsave();return}if(u.t==='add')ST=ST.filter(function(s){return s!==u.s});else ST=ST.concat(u.s);draw();save()};
 function tool(t){TOOL=t;$('pr').classList.toggle('on',t==='red');$('pb').classList.toggle('on',t==='blue');$('pe').classList.toggle('on',t==='erase');$('pd').classList.toggle('on',t==='del')}
 $('pr').onclick=function(){tool('red')};$('pb').onclick=function(){tool('blue')};$('pe').onclick=function(){tool('erase')};$('pd').onclick=function(){tool('del')};
