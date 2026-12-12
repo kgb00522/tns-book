@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>저자 고침 노트 — 긴장과 해결 서랍 41곡</title>
-<style>#score [fill="#1E6FD9"],#score [fill="#1E6FD9"] *{fill:#1E6FD9!important;stroke:#1E6FD9!important}
+<style>#fp{position:fixed;right:10px;bottom:14px;z-index:30;display:none;gap:6px;background:rgba(255,255,255,.94);border:1px solid #d1d5db;border-radius:14px;padding:6px;box-shadow:0 2px 12px rgba(0,0,0,.22)}#fp button{min-width:52px;min-height:44px;font-size:15px;border-radius:10px;border:1px solid #d1d5db;background:#fff}#fp button.on{background:#1f2328;color:#fff}#fp .r{color:#dc2626}#fp .b{color:#1d4ed8}#score [fill="#1E6FD9"],#score [fill="#1E6FD9"] *{fill:#1E6FD9!important;stroke:#1E6FD9!important}
 :root{--ink:#1f2328;--dim:#6b7280;--acc:#155e63;--line:#e5e7eb;--bg:#fff;--or:#e08a00}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Apple SD Gothic Neo",system-ui,sans-serif}
 a{color:var(--acc)}
@@ -45,7 +45,7 @@ a{color:var(--acc)}
  <div id="genres"></div>
 </div>
 <div id="song">
- <div class="bar">
+ <div id="fp"><button type="button" class="r" data-t="pr">빨강</button><button type="button" class="b" data-t="pb">파랑</button><button type="button" data-t="pe">지우개</button><button type="button" data-t="pd">음표 지우기</button><button type="button" data-t="un">되돌리기</button></div><div class="bar">
   <button id="back" type="button">← 목록</button><button id="drt" type="button" style="display:none"></button><span class="sep"></span>
   <button id="pl" class="pl" type="button">▶ 처음부터</button>
   <button id="rw" type="button">⟲ 5초</button>
@@ -270,4 +270,9 @@ function edlist(){var L=[];Object.keys(ED.n).forEach(function(id){var v=info(id)
  L.sort(function(a,b){return(parseInt(a.마디)||0)-(parseInt(b.마디)||0)||(a.박||0)-(b.박||0)});return{곡:S.id,제목:S.t,악보:S.src,기보:'알토(이름은 기보 음)',박:'마디 첫 박 = 1, 4분음표 하나 = 1',때:new Date().toLocaleString('ko-KR'),고침:L}}
 
 route();
+
+/* 떠 있는 펜 단추(저자 12-12): 아래로 내려가도 오른쪽 아래에 — 위 단추를 대신 누름 */
+(function(){var F=$('fp');[].forEach.call(F.querySelectorAll('button'),function(b){b.onclick=function(){$(b.dataset.t).click();sy()}});
+ function sy(){F.style.display=$('song').style.display==='block'?'flex':'none';[].forEach.call(F.querySelectorAll('button'),function(b){b.classList.toggle('on',$(b.dataset.t).classList.contains('on'))})}
+ setInterval(sy,500);sy()})();
 </script></body></html>
