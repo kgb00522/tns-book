@@ -15,6 +15,9 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
 self.addEventListener('activate', e => { /* 제 책 옛 판만 지움 — 같은 주소(github.io) 아래 다른 책 보관본은 그대로(PRG 11-23 · EBK 조판 2001 · TNS 감사 2053) */ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tns-book-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (/\/note\//.test(u.pathname)) {   // 저자 고침 노트: 늘 인터넷 먼저, 안 되면 보관본(PRG 12-12 — ver.txt · data_d.js · 악보 그림이 옛 보관본으로 나와 새 판을 몰랐음)
+    const k = u.origin + u.pathname; e.respondWith(caches.open(C).then(c => fetch(e.request, { cache: 'no-store' }).then(r => { if (r.ok && !/ver\.txt$/.test(u.pathname)) c.put(k, r.clone()); return r; }).catch(() => c.match(k)))); return;
+  }
   const rg = e.request.headers.get('range');   // 아이패드 사파리는 음원을 조각(Range)으로 달라 함 — 보관본 전체(200)를 주면 첫 재생이 안 나옴 → 그 조각만 206으로(저자 11-18 01:11)
   if (rg) {
     let c2; e.respondWith(caches.open(C).then(c => { c2 = c; return c.match(e.request, { ignoreSearch: true }); }).then(hit => {
